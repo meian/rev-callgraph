@@ -41,6 +41,14 @@ Expand-Archive rev-callgraph-windows-amd64.zip -DestinationPath rev-callgraph
 .\rev-callgraph\rev-callgraph.exe --version
 ```
 
+配布バイナリで標準ライブラリの関数やメソッドの宣言を解析するには、Go のソースが必要です。
+Go をインストールし、解析を実行するシェルで `GOROOT` を設定します。
+
+| シェル | 設定コマンド |
+| --- | --- |
+| sh・bash・zsh | `export GOROOT="$(go env GOROOT)"` |
+| PowerShell | `$env:GOROOT = go env GOROOT` |
+
 ### Go でインストールする
 
 Go 1.27.4 以降を使います。

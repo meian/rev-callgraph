@@ -42,7 +42,7 @@ go version -m -json ./rev-callgraph
 ビルド後は `go version -m -json` の結果から `vcs=git`、`vcs.revision` と対象コミットの一致、`vcs.modified=false` を必須とします。
 
 [`Release` workflow](../.github/workflows/release.yml) は `v1.2.3` のような `v<数字>.<数字>.<数字>` 形式のタグを新規 push すると起動し、タグ名をリリースバージョンとして埋め込みます。
-5 環境向けの配布物と `SHA256SUMS` を添付して GitHub Release を公開します。
+公開直前にリモートタグが指すコミットとビルド対象のコミットを照合し、一致した場合に 5 環境向けの配布物と `SHA256SUMS` を添付して GitHub Release を公開します。
 同じタグで再実行しても、公開済みの Release があれば作成は失敗し、既存の添付ファイルを保持します。
 配布物を修正するときは新しいバージョンのタグを使います。
 
