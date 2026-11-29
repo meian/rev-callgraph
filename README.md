@@ -25,14 +25,16 @@ Go の関数やメソッドを起点に、ワークスペース内の呼び出�
 | macOS | `shasum -a 256 <ファイル名>` |
 | Windows（PowerShell） | `Get-FileHash <ファイル名> -Algorithm SHA256` |
 
-Linux・macOS では、実行権限を付けて `PATH` の通ったディレクトリに配置します。
-次は `~/.local/bin` を使う例です。
+Linux・macOS では、実行権限を付けて `~/.local/bin` に配置し、このディレクトリを `PATH` に追加します。
 
 ```sh
 mkdir -p "$HOME/.local/bin"
 install -m 755 <ファイル名> "$HOME/.local/bin/rev-callgraph"
-"$HOME/.local/bin/rev-callgraph" --version
+export PATH="$HOME/.local/bin:$PATH"
+rev-callgraph --version
 ```
+
+新しいシェルでも使うには、同じ `export PATH` の行をシェルの設定ファイル（例：`~/.zshrc`）に追加します。
 
 Windows では、照合済みの ZIP を PowerShell で展開して実行します。
 
